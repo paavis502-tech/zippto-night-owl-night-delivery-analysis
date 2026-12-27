@@ -107,6 +107,28 @@ if filtered.empty:
     st.warning("No orders match the selected filters.")
     st.stop()
 
+# Contribution Margin KPIs
+st.markdown("### Contribution Margin")
+
+total_contribution = filtered["contribution_margin"].sum()
+
+margin_per_order = (
+    filtered["contribution_margin"].mean()
+    if len(filtered) else 0
+)
+
+mc1, mc2 = st.columns(2)
+
+mc1.metric(
+    "Total Contribution Margin",
+    f"₹{total_contribution:,.2f}"
+)
+
+mc2.metric(
+    "Contribution Margin per Order",
+    f"₹{margin_per_order:,.2f}"
+)
+
 st.markdown("### Order Analysis")
 
 city_data = (
@@ -155,6 +177,8 @@ band_data = (
     .agg(
         orders=("order_id", "nunique"),
         average_gmv=("gmv", "mean")
+        total_contribution=("contribution_margin", "sum"),
+        margin_per_order=("contribution_margin", "mean")
     )
     .reset_index()
 )
@@ -164,8 +188,10 @@ st.markdown("### Order-Level Details")
 st.dataframe(filtered, use_container_width=True)
 
 st.caption(
-    "All figures reflect the selected filters and the uploaded "
-    "delivered-orders dataset. Contribution-margin analysis "
-    "will be added using the verified cost data."
+    "Day contribution margin includes goods gross margin, "
+    "delivery fees, rider costs and packaging costs. "
+    "Night contribution margin additionally includes allocated "
+    "fixed night-store costs, including zero-order store-nights."
 )
+
               
