@@ -172,13 +172,17 @@ st.plotly_chart(fig_week, use_container_width=True)
 
 st.markdown("### Day vs Night")
 
-band_data = filtered.groupby("hour_band").agg(
-    orders=("order_id", "nunique"),
-    average_gmv=("gmv", "mean"),
-    total_contribution=("contribution_margin", "sum"),
-    margin_per_order=("contribution_margin", "mean")
-).reset_index()
+band_data = (
+    filtered.groupby("hour_band")
+    .agg(
+        orders=("order_id", "nunique"),
+        average_gmv=("gmv", "mean"),
+        total_contribution=("contribution_margin", "sum"),
+        margin_per_order=("contribution_margin", "mean")
+    )
+    .reset_index()
 )
+
 st.dataframe(band_data, use_container_width=True)
 
 st.markdown("### Order-Level Details")
