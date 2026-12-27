@@ -18,7 +18,7 @@ uploaded_file = st.file_uploader(
   "Upload zippto_dashboard_data.csv",
   type=["csv"]
 )
-if upload_file is None:
+if uploaded_file is None:
   st.info("Upload zippto_dashboard_data.csv to open the dashboard.")
   st.stop()
 
