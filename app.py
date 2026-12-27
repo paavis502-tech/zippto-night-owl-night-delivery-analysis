@@ -14,7 +14,7 @@ st.write(
     "Explore delivered orders since the launch of Zippto's "
     "midnight-to-4 AM service."
 )
-upload_file = st.file_uploader(
+uploaded_file = st.file_uploader(
   "Upload zippto_dashboard_data.csv",
   type=["csv"]
 )
