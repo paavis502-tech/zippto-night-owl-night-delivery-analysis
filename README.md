@@ -1,40 +1,58 @@
-# zippto-night-owl-night-delivery-analysis
-Night-time delivery business analysis using Python, Pandas and data visualization.
+# Zippto Night Owl — Night Delivery Business Analysis
 
-**Project Status:** In Progress
+**Project Status:** Analysis completed | Dashboard deployed
 
-## Overview
-An end-to-end data analytics project focused on understanding the business performance of a 10-minute grocery delivery platform during night-time operations (12 AM – 4 AM).
+## Project Overview
+An end-to-end data analytics project evaluating the business performance and profitability of a 10-minute grocery delivery platform operating between midnight and 4 AM across four Indian cities.
 
-## Objectives
-- Analyze night-time versus daytime order patterns.
-- Evaluate delivery performance across four cities.
-- Investigate customer ordering behavior.
-- Analyze discounts, delivery fees and revenue.
-- Evaluate the impact of delivery fee waiver experiments.
-- Develop actionable business recommendations.
+## Business Objectives
+- Compare daytime and nighttime order performance.
+- Evaluate contribution margins and operating costs.
+- Identify city-wise profitability differences.
+- Analyze customer repeat behaviour and refunds.
+- Evaluate the free-delivery experiment.
+- Develop data-driven business recommendations.
 
 ## Tools & Technologies
-- Python
-- Google Colab
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- SQL (planned)
+- Python, Pandas, NumPy
+- Google Colab, Jupyter Notebook
+- Matplotlib, Seaborn, Plotly
+- Streamlit
+- GitHub
 
-## Project Workflow
-1. Data extraction and exploration
-2. Data cleaning and validation
-3. Exploratory Data Analysis (EDA)
-4. Business question analysis
-5. Visualization and insights
-6. Final business recommendations
+## Key Findings
+- 316,981 delivered orders across the dataset.
+- 173,726 delivered orders since the night-service launch.
+- 29,343 night orders.
+- Night contribution margin: **−₹668,313.43**.
+- Night contribution margin per order: **−₹22.78**.
+- Day contribution margin per order: **₹97.17**.
+- Free delivery increased night-order frequency by approximately **14.85%**, while reducing variable contribution per assigned customer.
 
-## Current Progress
-- Data extraction completed.
-- Initial data cleaning completed.
-- City standardization completed.
-- Data quality and duplicate analysis in progress.
+## Experiment Analysis
+The free-delivery experiment was evaluated using conversion, order frequency, average order value and variable contribution per assigned customer, with statistical significance testing and confidence intervals.
 
-*This repository is actively being developed. More analysis, visualizations and findings will be added as the project progresses.*
+## Project Deliverables
+1. Data cleaning and quality analysis.
+2. Exploratory data analysis and business insights.
+3. Unit economics and contribution-margin analysis.
+4. Experiment evaluation.
+5. Interactive Streamlit dashboard.
+6. Business recommendations and CFO report.
+
+## Dashboard
+[Open Live Streamlit Dashboard](https://zippto-night-owl-night-delivery-analysis-flwkuj9ifptj7549ljeum.streamlit.app/)
+
+Upload `zippto_dashboard_data_final.csv` to explore the dashboard.
+
+## Repository Contents
+- `Zippto_Night_Owl_Analysis.ipynb` — analysis notebook.
+- `app.py` — Streamlit dashboard.
+- `requirements.txt` — application dependencies.
+- `README.md` — project documentation.
+
+## Limitations
+The contribution-margin analysis uses the supplied cost assumptions. The experiment's shared fixed store costs are excluded from treatment-group variable contribution comparisons because they are common operating costs.
+
+## Author
+Pallavi Singh
