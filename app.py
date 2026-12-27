@@ -110,14 +110,14 @@ if filtered.empty:
 st.markdown("### Order Analysis")
 
 city_data = (
-    filtered.groupby("city_clean")["order_id"]
+    filtered.groupby("clean_city")["order_id"]
     .nunique().reset_index(name="orders")
 )
 fig_city = px.bar(
     city_data,
-    x="city_clean",
+    x="clean_city",
     y="orders",
-    color="city_clean",
+    color="clean_city",
     title="Delivered Orders by City"
 )
 st.plotly_chart(fig_city, use_container_width=True)
